@@ -10,7 +10,7 @@ import {
   CardTitle,
 } from "@/components/ui/card"
 import { PieChart, Pie, Cell, Tooltip } from 'recharts';
-import type { CompanyLeaveSummary, LeaveRequest, Employee, ChartConfig } from "@/lib/types"
+import type { CompanyLeaveSummary, LeaveRequest, ChartConfig } from "@/lib/types"
 import { Plane, Briefcase, BedDouble } from "lucide-react"
 import { Skeleton } from "./ui/skeleton";
 
@@ -37,7 +37,6 @@ type LeaveTypeKey = keyof typeof chartConfig;
 interface CompanyLeaveChartProps extends React.ComponentProps<typeof Card> {
     summary: CompanyLeaveSummary;
     leaveRequests: LeaveRequest[];
-    employees: Employee[];
 }
 
 const SummaryBox = ({ type, summary, onClick, isSelected }: { type: LeaveTypeKey, summary: CompanyLeaveSummary, onClick: (type: LeaveTypeKey) => void, isSelected: boolean }) => {
@@ -63,7 +62,8 @@ const SummaryBox = ({ type, summary, onClick, isSelected }: { type: LeaveTypeKey
 }
 
 const RADIAN = Math.PI / 180;
-const renderCustomizedLabel = ({ cx, cy, midAngle, innerRadius, outerRadius, percent, index }: any) => {
+const renderCustomizedLabel = (props: { cx: number; cy: number; midAngle: number; innerRadius: number; outerRadius: number; percent: number; }) => {
+  const { cx, cy, midAngle, innerRadius, outerRadius, percent } = props;
   if (percent === 0) return null;
   const radius = innerRadius + (outerRadius - innerRadius) * 0.5;
   const x = cx + radius * Math.cos(-midAngle * RADIAN);
@@ -80,7 +80,6 @@ const renderCustomizedLabel = ({ cx, cy, midAngle, innerRadius, outerRadius, per
 export function CompanyLeaveChart({
   summary,
   leaveRequests,
-  employees,
   className,
   ...props
 }: CompanyLeaveChartProps) {

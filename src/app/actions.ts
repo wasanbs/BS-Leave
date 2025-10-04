@@ -19,31 +19,29 @@ import {
 } from "@/lib/data";
 import { getLeaveRequestsRaw } from "@/lib/data-access";
 import { leaveOverdraftChecker } from "@/ai/flows/leave";
-import type { LeaveRequest, User, Employee, LeavePolicy, ConductTopic, SystemUser } from "@/lib/types";
-import { redirect } from "next/navigation";
+import type { LeaveRequest, User, LeavePolicy, ConductTopic } from "@/lib/types";
 import { auth, signIn, signOut } from "@/auth";
 
-
-const loginSchema = z.object({
-  email: z.string().min(1, "ต้องกรอกอีเมลหรือชื่อผู้ใช้"),
-  password: z.string().min(1, "ต้องกรอกรหัสผ่าน"),
-});
-
-export async function loginAction(prevState: any, formData: FormData) {
+export async function loginAction(formData: FormData): Promise<{ success: boolean; message: string; }> {
   try {
     await signIn("credentials", formData);
+    // If signIn is successful, Next.js will redirect, so this part might not be reached.
+    // However, if it throws an error, the catch block will handle it.
+    return { success: true, message: "Login successful" };
   } catch (error) {
-    if ((error as Error).message.includes("CredentialsSignin")) {
+    if (error instanceof Error && error.message.includes("CredentialsSignin")) {
       return { success: false, message: "อีเมล/ชื่อผู้ใช้ หรือรหัสผ่านไม่ถูกต้อง" };
     }
-    // For other errors, re-throw them
-    throw error;
+    // For other errors, re-throw them or handle them as needed.
+    // It's often better to not expose internal error details to the client.
+    console.error("Login Error:", error);
+    return { success: false, message: "An unexpected error occurred." };
   }
 }
 
 export async function doSignIn(
   provider: string,
-  options?: { redirectTo?: string;[key: string]: any }
+  options?: { redirectTo?: string;[key: string]: string }
 ) {
   await signIn(provider, options);
 }
@@ -289,7 +287,7 @@ export async function updateEmployee(formData: FormData) {
 const leavePolicySchema = z.string().transform((val, ctx) => {
     try {
         return JSON.parse(val) as LeavePolicy;
-    } catch (e) {
+    } catch {
         ctx.addIssue({
             code: z.ZodIssueCode.custom,
             message: "Invalid JSON format",
@@ -319,7 +317,7 @@ export async function updateLeavePolicyAction(formData: FormData) {
 const conductTopicsSchema = z.string().transform((val, ctx) => {
     try {
         return JSON.parse(val) as ConductTopic[];
-    } catch (e) {
+    } catch {
         ctx.addIssue({
             code: z.ZodIssueCode.custom,
             message: "Invalid JSON format for conduct topics",

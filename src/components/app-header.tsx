@@ -4,8 +4,7 @@
 import { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Shield, BookUser, CalendarDays } from "lucide-react";
-import { Badge } from "./ui/badge";
+import { BookUser, CalendarDays } from "lucide-react";
 import { UserProfileButton } from "./user-profile-button";
 import { LiveClock } from "./live-clock";
 import { cn } from "@/lib/utils";
@@ -18,7 +17,7 @@ interface AppHeaderProps {
   userPhotoURL?: string | null;
 }
 
-export function AppHeader({ userName, userEmail, isAdmin = false, userPhotoURL }: AppHeaderProps) {
+export function AppHeader({ userName, userEmail, userPhotoURL }: AppHeaderProps) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
 

@@ -1,12 +1,11 @@
 
-import { getLeaveData, getEmployees } from "@/lib/data";
+import { getLeaveData } from "@/lib/data";
 import { AppHeader } from "@/components/app-header";
 import { Dashboard } from "@/components/dashboard";
 import { QuickActions } from "@/components/quick-actions";
 import { LeaveRequestsTable } from "@/components/leave-requests-table";
 import { Card } from "@/components/ui/card";
 import { CompanyLeaveChart } from "@/components/company-leave-chart";
-import type { User, LeavePolicy } from "@/lib/types";
 import { getCurrentUser } from "@/app/actions";
 import { redirect } from 'next/navigation';
 

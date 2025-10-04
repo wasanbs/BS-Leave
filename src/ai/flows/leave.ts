@@ -11,7 +11,6 @@
 import {ai} from '@/ai/genkit';
 import {z} from 'zod';
 import { getLeaveData, getEmployees } from '@/lib/data';
-import { getLeaveRequestsRaw } from '@/lib/data-access';
 
 // Mock company events data
 const companyEvents = [

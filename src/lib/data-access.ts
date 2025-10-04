@@ -18,20 +18,6 @@ const CONDUCT_TOPICS_COLLECTION = 'conduct-topics';
 const USERS_COLLECTION = 'users';
 
 
-async function getCollection<T>(collectionName: string): Promise<T[]> {
-    try {
-        const snapshot = await db.collection(collectionName).get();
-        if (snapshot.empty) {
-            console.log(`No documents found in ${collectionName} collection.`);
-            return [];
-        }
-        return snapshot.docs.map(doc => ({ ...doc.data(), id: doc.id }) as T);
-    } catch (error) {
-        console.error(`Error getting collection ${collectionName}:`, error);
-        return [];
-    }
-}
-
 async function getDocument<T>(docPath: string): Promise<T | null> {
     try {
         const docRef = await db.doc(docPath).get();
@@ -48,7 +34,7 @@ async function getDocument<T>(docPath: string): Promise<T | null> {
 
 async function writeDocument<T>(docPath: string, data: T): Promise<void> {
     try {
-        await db.doc(docPath).set(data as any);
+        await db.doc(docPath).set(data as FirebaseFirestore.DocumentData);
     } catch (error) {
         console.error(`Error writing document to ${docPath}:`, error);
     }
@@ -86,7 +72,8 @@ export async function getLeavePolicyRaw(): Promise<LeavePolicy> {
 }
 
 export async function getHolidaysRaw(): Promise<Holiday[]> {
-    return getCollection<Holiday>(HOLIDAYS_COLLECTION);
+    const snapshot = await db.collection(HOLIDAYS_COLLECTION).get();
+    return snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as Holiday));
 }
 
 export async function getConductTopicsRaw(): Promise<ConductTopic[]> {

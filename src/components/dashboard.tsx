@@ -9,7 +9,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import type { Employee } from "@/lib/types";
-import { Plane, Briefcase, BedDouble, UserCheck, Cake, CalendarClock, ChevronsUp, Pencil, Plus, Minus, Equal, Info } from "lucide-react";
+import { Plane, Briefcase, BedDouble, Cake, CalendarClock, ChevronsUp, Pencil, Plus, Minus, Equal, Info } from "lucide-react";
 import { EditEmployeeModal } from "./edit-employee-modal";
 import { Button } from "./ui/button";
 
@@ -156,13 +156,11 @@ export function Dashboard({
                         onClick={() => setEditModalOpen(true)}
                         className="text-xl font-bold text-primary p-1 h-auto hover:bg-primary/10"
                         >
-                        <UserCheck className="text-green-600 h-6 w-6" />
                         <span>สถานะพนักงาน</span>
                         <Pencil className="h-4 w-4 ml-1 opacity-70" />
                         </Button>
                     ) : (
                         <>
-                        <UserCheck className="text-green-600" />
                         <span>สถานะพนักงาน</span>
                         </>
                     )}

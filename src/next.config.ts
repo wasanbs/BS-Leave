@@ -38,7 +38,7 @@ const nextConfig: NextConfig = {
       }
     ],
   },
-  webpack(config, { isServer }) {
+  webpack(config) {
     config.experiments = { ...config.experiments, asyncWebAssembly: true };
     
     // This is the correct way to polyfill `process` for the browser environment

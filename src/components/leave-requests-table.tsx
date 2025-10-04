@@ -22,7 +22,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
-import { Trash2, ChevronLeft, ChevronRight, X, Calendar as CalendarIcon, FileUp, Search, ArrowUpDown, ChevronDown, Pencil } from "lucide-react";
+import { Trash2, ChevronLeft, ChevronRight, X, Calendar as CalendarIcon, FileUp, Search, ChevronDown, Pencil, ArrowUp, ArrowDown } from "lucide-react";
 import type { LeaveRequest, Employee, User } from "@/lib/types";
 import { useToast } from "@/hooks/use-toast";
 import { deleteLeaveRequest } from "@/app/actions";
@@ -50,7 +50,6 @@ import {
   DropdownMenuCheckboxItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { cn } from "@/lib/utils";
 import { LeaveRequestModal } from "./leave-request-modal";
 
 
@@ -94,6 +93,15 @@ export function LeaveRequestsTable({
     setRequests(initialRequests);
     setCurrentPage(1);
   }, [initialRequests]);
+
+  const handleSort = (key: SortKey) => {
+    if (sortKey === key) {
+      setSortDirection(sortDirection === 'asc' ? 'desc' : 'asc');
+    } else {
+      setSortKey(key);
+      setSortDirection('asc');
+    }
+  };
   
   const availableYears = useMemo(() => {
     const years = new Set(
@@ -108,10 +116,10 @@ export function LeaveRequestsTable({
   }, [initialRequests]);
 
   const sortedRequests = useMemo(() => {
-    let tempRequests = [...requests];
+    const tempRequests = [...requests];
     
     if (sortKey) {
-      tempRequests.sort((a, b) => {
+       tempRequests.sort((a, b) => {
         const valA = a[sortKey as keyof LeaveRequest];
         const valB = b[sortKey as keyof LeaveRequest];
 
@@ -188,15 +196,6 @@ export function LeaveRequestsTable({
     const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
     return filteredRequests.slice(startIndex, startIndex + ITEMS_PER_PAGE);
   }, [filteredRequests, currentPage]);
-  
-  const handleSort = (key: SortKey) => {
-    if (sortKey === key) {
-      setSortDirection(prev => prev === 'asc' ? 'desc' : 'asc');
-    } else {
-      setSortKey(key);
-      setSortDirection('asc');
-    }
-  };
 
   const handleDelete = async (id: string) => {
     toast({ title: "กำลังลบข้อมูล..." });
@@ -265,7 +264,7 @@ export function LeaveRequestsTable({
         title: "Export สำเร็จ!",
         description: `ไฟล์ CSV ของคุณ (${filteredRequests.length} รายการ) กำลังจะถูกดาวน์โหลด`,
       });
-    } catch (error) {
+    } catch {
        toast({
         variant: "destructive",
         title: "Export ไม่สำเร็จ",
@@ -288,6 +287,11 @@ export function LeaveRequestsTable({
         description: "กลับสู่การแสดงผลเริ่มต้น",
       });
   }
+
+  const renderSortArrow = (key: SortKey) => {
+    if (sortKey !== key) return null;
+    return sortDirection === 'asc' ? <ArrowUp className="ml-2 h-4 w-4" /> : <ArrowDown className="ml-2 h-4 w-4" />;
+  };
 
   return (
     <>
@@ -463,12 +467,32 @@ export function LeaveRequestsTable({
                     )}
                  </TableHead>
                 <TableHead className="text-center">อีเมล</TableHead>
-                <TableHead className="text-center whitespace-nowrap">ประเภทการลา</TableHead>
-                <TableHead className="text-center whitespace-nowrap">วันที่เริ่มต้น</TableHead>
-                <TableHead className="text-center whitespace-nowrap">วันที่สิ้นสุด</TableHead>
+                <TableHead className="text-center whitespace-nowrap cursor-pointer" onClick={() => handleSort('leaveType')}>
+                    <div className="flex items-center justify-center">
+                        ประเภทการลา {renderSortArrow('leaveType')}
+                    </div>
+                </TableHead>
+                <TableHead className="text-center whitespace-nowrap cursor-pointer" onClick={() => handleSort('startDate')}>
+                     <div className="flex items-center justify-center">
+                        วันที่เริ่มต้น {renderSortArrow('startDate')}
+                    </div>
+                </TableHead>
+                <TableHead className="text-center whitespace-nowrap cursor-pointer" onClick={() => handleSort('endDate')}>
+                    <div className="flex items-center justify-center">
+                        วันที่สิ้นสุด {renderSortArrow('endDate')}
+                    </div>
+                </TableHead>
                 <TableHead className="text-center whitespace-nowrap">ช่วงเวลา</TableHead>
-                <TableHead className="text-center whitespace-nowrap">จำนวนวัน</TableHead>
-                <TableHead className="text-center whitespace-nowrap">สถานะ</TableHead>
+                <TableHead className="text-center whitespace-nowrap cursor-pointer" onClick={() => handleSort('duration')}>
+                    <div className="flex items-center justify-center">
+                        จำนวนวัน {renderSortArrow('duration')}
+                    </div>
+                </TableHead>
+                <TableHead className="text-center whitespace-nowrap cursor-pointer" onClick={() => handleSort('status')}>
+                    <div className="flex items-center justify-center">
+                        สถานะ {renderSortArrow('status')}
+                    </div>
+                </TableHead>
                 {isAdmin && <TableHead className="text-center whitespace-nowrap">จัดการ</TableHead>}
               </TableRow>
             </TableHeader>

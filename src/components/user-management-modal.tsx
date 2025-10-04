@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import {
   Dialog,
   DialogContent,
@@ -42,37 +42,23 @@ export function UserManagementModal({ isOpen, setIsOpen }: UserManagementModalPr
   const [isSubModalOpen, setSubModalOpen] = useState(false);
   const [employeeToEdit, setEmployeeToEdit] = useState<Employee | null>(null);
 
-  const fetchEmployeesAndRefresh = async () => {
-    setIsLoading(true);
-    try {
-      // Don't reload the whole window, just fetch the new list
-      const employeeList = await getEmployees();
-      setEmployees(employeeList.filter(e => !e.isResigned));
-      window.location.reload(); // Still need to reload to force session update
-    } catch (error) {
-      toast({ variant: "destructive", title: "ผิดพลาด", description: "ไม่สามารถโหลดรายชื่อพนักงานได้" });
-    } finally {
-      setIsLoading(false);
-    }
-  };
-
-  const fetchEmployees = async () => {
+  const fetchEmployees = useCallback(async () => {
     setIsLoading(true);
     try {
       const employeeList = await getEmployees();
       setEmployees(employeeList.filter(e => !e.isResigned));
-    } catch (error) {
+    } catch {
       toast({ variant: "destructive", title: "ผิดพลาด", description: "ไม่สามารถโหลดรายชื่อพนักงานได้" });
     } finally {
       setIsLoading(false);
     }
-  };
+  }, [toast]);
 
   useEffect(() => {
     if (isOpen) {
       fetchEmployees();
     }
-  }, [isOpen]);
+  }, [isOpen, fetchEmployees]);
 
   const handleOpenAddModal = () => {
     setEmployeeToEdit(null);
@@ -143,7 +129,7 @@ export function UserManagementModal({ isOpen, setIsOpen }: UserManagementModalPr
                             <AlertDialogHeader>
                               <AlertDialogTitle>ยืนยันการลบ</AlertDialogTitle>
                               <AlertDialogDescription>
-                                คุณแน่ใจหรือไม่ว่าต้องการลบพนักงาน "{employee.name}"? การกระทำนี้จะลบบัญชีผู้ใช้และข้อมูลทั้งหมดของพนักงานคนนี้
+                                คุณแน่ใจหรือไม่ว่าต้องการลบพนักงาน &quot;{employee.name}&quot;? การกระทำนี้จะลบบัญชีผู้ใช้และข้อมูลทั้งหมดของพนักงานคนนี้
                               </AlertDialogDescription>
                             </AlertDialogHeader>
                             <AlertDialogFooter>
@@ -174,7 +160,7 @@ export function UserManagementModal({ isOpen, setIsOpen }: UserManagementModalPr
         isOpen={isSubModalOpen}
         setIsOpen={setSubModalOpen}
         employeeToEdit={employeeToEdit}
-        onUserUpdate={fetchEmployeesAndRefresh}
+        onUserUpdate={fetchEmployees} // Changed to fetchEmployees
       />
     </>
   );

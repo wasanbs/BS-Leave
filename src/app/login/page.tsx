@@ -22,7 +22,7 @@ function LoginPageContent() {
                 className="text-4xl font-headline font-bold text-primary whitespace-nowrap"
                 style={{ textShadow: '0px 2px 4px rgba(0, 0, 0, 0.1)' }}
               >
-                Busisoft Leave Portal
+                Bs Leave App
               </h1>
               <p 
                 className="text-xl font-headline font-medium text-primary/80"
@@ -50,7 +50,7 @@ function LoginPageContent() {
 
        {/* Footer */}
       <footer className="text-center text-sm text-muted-foreground py-4">
-        © Copyright {new Date().getFullYear()} Busisoft (Thailand) Company Limited. All rights reserved.
+        © Copyright {new Date().getFullYear()} Bs Leave App. All rights reserved.
       </footer>
 
        <style jsx global>{`

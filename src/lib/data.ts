@@ -25,7 +25,7 @@ import {
 } from './data-access';
 
 // --- Helper Functions ---
-async function getAnnualLeaveGranted(positionLevel: string, workDurationInYears: number): Promise<number> {
+async function getAnnualLeaveGranted(positionLevel: string): Promise<number> {
     const policy = await getLeavePolicyRaw();
     
     const levelType = positionLevel.charAt(0).toUpperCase();
@@ -52,11 +52,9 @@ export async function getEmployees(): Promise<Employee[]> {
     return employeesRaw.map(emp => {
         const hireDate = new Date(emp.hireDate);
         let workDuration = "N/A";
-        let workDurationInYears = 0;
 
         if (emp.hireDate && !isNaN(hireDate.getTime())) {
             const now = new Date();
-            workDurationInYears = differenceInYears(now, hireDate);
             const totalMonths = differenceInMonths(now, hireDate);
             const years = Math.floor(totalMonths / 12);
             const months = totalMonths % 12;
@@ -66,7 +64,6 @@ export async function getEmployees(): Promise<Employee[]> {
         return { 
             ...emp, 
             workDuration, 
-            workDurationInYears 
         };
     });
 }
@@ -137,7 +134,7 @@ export async function getLeaveData(currentUser: User | null, isAdminFlag: boolea
             new Date(r.startDate).getFullYear() === currentYear
         );
         
-        const annualGranted = await getAnnualLeaveGranted(currentEmployee.positionLevel, currentEmployee.workDurationInYears);
+        const annualGranted = await getAnnualLeaveGranted(currentEmployee.positionLevel);
         const usedAnnual = userRequestsThisYear.filter(r => r.leaveType === 'ลาพักร้อน').reduce((sum, r) => sum + r.duration, 0);
         const usedPersonal = userRequestsThisYear.filter(r => r.leaveType === 'ลากิจ').reduce((sum, r) => sum + r.duration, 0);
         const usedSick = userRequestsThisYear.filter(r => r.leaveType === 'ลาป่วย').reduce((sum, r) => sum + r.duration, 0);
@@ -156,14 +153,14 @@ export async function getLeaveData(currentUser: User | null, isAdminFlag: boolea
         };
       })();
 
-  let companyLeaveSummary: CompanyLeaveSummary = { ...emptyCompanySummary };
+  const companyLeaveSummary: CompanyLeaveSummary = { ...emptyCompanySummary };
 
   if (isAdminFlag) {
      const currentYear = new Date().getFullYear();
      const requestsThisYear = leaveRequests.filter(r => new Date(r.startDate).getFullYear() === currentYear);
 
     for (const emp of employees.filter(e => !e.isResigned)) {
-      const annualGranted = await getAnnualLeaveGranted(emp.positionLevel, emp.workDurationInYears);
+      const annualGranted = await getAnnualLeaveGranted(emp.positionLevel);
       companyLeaveSummary.totalAnnualLeaveGranted += (annualGranted + emp.leaveCarryOver);
       companyLeaveSummary.totalPersonalLeaveGranted += 6;
       companyLeaveSummary.totalSickLeaveGranted += 30;

@@ -41,7 +41,7 @@ export function LeavePolicyModal({ isOpen, setIsOpen, policy }: LeavePolicyModal
     try {
         // Basic JSON validation before submitting
         JSON.parse(policyJson);
-    } catch (error) {
+    } catch {
         toast({
             variant: "destructive",
             title: "JSON ไม่ถูกต้อง",

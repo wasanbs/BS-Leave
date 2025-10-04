@@ -4,6 +4,7 @@ import Credentials from "next-auth/providers/credentials";
 import type { User } from "next-auth";
 import { authConfig } from "./auth.config";
 import { getUsersRaw, getEmployeesRaw } from "@/lib/data-access";
+import type { SystemUser } from "@/lib/types";
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
   ...authConfig,
@@ -28,7 +29,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         const credentialIdentifier = (credentials.email as string).toLowerCase();
         
         const user = users.find(
-          (u: any) =>
+          (u: SystemUser) =>
             u.email.toLowerCase() === credentialIdentifier ||
             (u.email.split("@")[0].toLowerCase() === credentialIdentifier &&
               u.email === "admin")

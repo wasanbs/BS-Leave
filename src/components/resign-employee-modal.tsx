@@ -75,7 +75,7 @@ export function ResignEmployeeModal({
               จัดการพนักงานลาออก
             </DialogTitle>
             <DialogDescription className="text-center">
-              เลือกพนักงานเพื่ออัปเดตสถานะเป็น "ลาออก"
+              เลือกพนักงานเพื่ออัปเดตสถานะเป็น &quot;ลาออก&quot;
             </DialogDescription>
           </DialogHeader>
           <div className="grid gap-4 py-4">

@@ -63,7 +63,7 @@ export function ConductClientPage({ initialTopics, isAdmin }: ConductClientPageP
   };
   
   const handleSaveItem = (topicId: string, item: ConductItem) => {
-    let updatedTopics = [...topics];
+    const updatedTopics = [...topics];
     const topicIndex = updatedTopics.findIndex(t => t.id === topicId);
     if (topicIndex === -1) { // New Topic
        updatedTopics.push({ id: topicId, title: item.text, items: [] });
@@ -126,7 +126,7 @@ export function ConductClientPage({ initialTopics, isAdmin }: ConductClientPageP
                                     <AlertDialogHeader>
                                     <AlertDialogTitle>ยืนยันการลบหัวข้อ</AlertDialogTitle>
                                     <AlertDialogDescription>
-                                        คุณแน่ใจหรือไม่ว่าต้องการลบหัวข้อ "{topic.title}" และรายการทั้งหมดข้างใน?
+                                        คุณแน่ใจหรือไม่ว่าต้องการลบหัวข้อ &quot;{topic.title}&quot; และรายการทั้งหมดข้างใน?
                                     </AlertDialogDescription>
                                     </AlertDialogHeader>
                                     <AlertDialogFooter>

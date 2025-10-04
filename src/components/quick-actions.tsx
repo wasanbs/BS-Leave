@@ -5,7 +5,6 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import {
   PlusCircle,
-  UserPlus,
   UserMinus,
   ShieldCheck,
   BookMarked,
@@ -15,7 +14,6 @@ import { LeaveRequestModal } from "./leave-request-modal";
 import { ResignEmployeeModal } from "./resign-employee-modal";
 import { AdminManagementModal } from "./admin-management-modal";
 import type { Employee, User, LeavePolicy } from "@/lib/types";
-import { useToast } from "@/hooks/use-toast";
 import { CardContent, CardHeader, CardTitle } from "./ui/card";
 import { LeavePolicyModal } from "./leave-policy-modal";
 import { UserManagementModal } from "./user-management-modal";
@@ -35,8 +33,6 @@ export function QuickActions({ isAdmin, allEmployees, currentUser, admins, leave
   const [isAdminManagementModalOpen, setAdminManagementModalOpen] = useState(false);
   const [isLeavePolicyModalOpen, setLeavePolicyModalOpen] = useState(false);
   const [isUserManagementModalOpen, setUserManagementModalOpen] = useState(false);
-
-  const { toast } = useToast();
 
   return (
     <>

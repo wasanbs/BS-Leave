@@ -10,13 +10,14 @@ import { getAuth, type Auth } from "firebase/auth";
 // You can get these values from your Firebase project settings.
 
 const firebaseConfig = {
-  "projectId": "bs-leave-portal",
-  "appId": "1:134599040444:web:d1750e321c29370d80dfb9",
-  "storageBucket": "bs-leave-portal.firebasestorage.app",
-  "apiKey": "AIzaSyBysnrYT1rJFQQvuf18eU4b8_eUo943yBU",
-  "authDomain": "bs-leave-portal.firebaseapp.com",
-  "measurementId": "G-N3ZFD7PG73",
-  "messagingSenderId": "134599040444"
+    apiKey: "AIzaSyBysnrYT1rJFQQvuf18eU4b8_eUo943yBU",
+    authDomain: "bs-leave-portal.firebaseapp.com",
+    databaseURL: "https://bs-leave-portal-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "bs-leave-portal",
+    storageBucket: "bs-leave-portal.appspot.com",
+    messagingSenderId: "134599040444",
+    appId: "1:134599040444:web:54bc99e874a4e62d80dfb9",
+    measurementId: "G-WTMW2T2833"
 };
 
 let app: FirebaseApp;

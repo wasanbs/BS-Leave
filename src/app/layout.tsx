@@ -19,7 +19,7 @@ const poppins = Poppins({
 
 
 export const metadata: Metadata = {
-  title: "Busisoft Leave Portal",
+  title: "Bs Leave App",
   description: "A modern leave management system for employees.",
 };
 

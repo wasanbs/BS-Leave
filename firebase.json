@@ -1,0 +1,8 @@
+{
+  "hosting": {
+    "source": ".",
+    "bundleDependencies": false,
+    "base": "bs-leave-app",
+    "region": "asia-southeast1"
+  }
+}
