@@ -9,9 +9,12 @@
     pkgs.yarn
     pkgs.nodePackages.pnpm
     pkgs.bun
+    pkgs.unrar
   ];
   # Sets environment variables in the workspace
-  env = {};
+  env = {
+    NIXPKGS_ALLOW_UNFREE = "1";
+  };
   idx = {
     # Search for the extensions you want on https://open-vsx.org/ and use "publisher.id"
     extensions = [

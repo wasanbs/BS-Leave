@@ -1,0 +1,14 @@
+
+{
+  "staff": {
+    "S1": { "minYears": 0, "days": 12 },
+    "S2": { "minYears": 3, "days": 13 },
+    "S3": { "minYears": 5, "days": 15 }
+  },
+  "manager": {
+    "M1": { "minYears": 0, "days": 15 },
+    "M2": { "minYears": 3, "days": 16 },
+    "M3": { "minYears": 5, "days": 18 }
+  },
+  "default": 12
+}

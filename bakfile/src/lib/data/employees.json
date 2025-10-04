@@ -1,0 +1,102 @@
+[
+  {
+    "id": 1,
+    "name": "นกยูง",
+    "email": "adaya@busisoft.co.th",
+    "position": "Finance",
+    "positionLevel": "S1",
+    "isResigned": false,
+    "hireDate": "2018-05-01",
+    "leaveCarryOver": 7.5
+  },
+  {
+    "id": 2,
+    "name": "บอล",
+    "email": "chainarong@busisoft.co.th",
+    "position": "Manager",
+    "positionLevel": "M3",
+    "isResigned": false,
+    "hireDate": "2021-06-01",
+    "leaveCarryOver": 6.5
+  },
+  {
+    "id": 3,
+    "name": "ตั้ม",
+    "email": "wasan@busisoft.co.th",
+    "position": "Engineer",
+    "positionLevel": "S2",
+    "isResigned": false,
+    "hireDate": "2022-02-14",
+    "leaveCarryOver": 8
+  },
+  {
+    "id": 4,
+    "name": "บีม",
+    "email": "maytawee@busisoft.co.th",
+    "position": "Project Coordinator & Support Admin",
+    "positionLevel": "S1",
+    "isResigned": false,
+    "hireDate": "2023-03-15",
+    "leaveCarryOver": 6
+  },
+  {
+    "id": 5,
+    "name": "เต๋า",
+    "email": "pantakan@busisoft.co.th",
+    "position": "Engineer",
+    "positionLevel": "S2",
+    "isResigned": false,
+    "hireDate": "2023-06-01",
+    "leaveCarryOver": 6
+  },
+  {
+    "id": 6,
+    "name": "จี",
+    "email": "wanalee@busisoft.co.th",
+    "position": "Engineer",
+    "positionLevel": "S1",
+    "isResigned": false,
+    "hireDate": "2023-04-01",
+    "leaveCarryOver": 6
+  },
+  {
+    "id": 7,
+    "name": "เมย์",
+    "email": "may@busisoft.co.th",
+    "position": "Project Coordinator & Support Admin",
+    "positionLevel": "S1",
+    "isResigned": false,
+    "hireDate": "2024-01-01",
+    "leaveCarryOver": 0
+  },
+  {
+    "id": 8,
+    "name": "แพน",
+    "email": "pamornpan@busisoft.co.th",
+    "position": "Engineer",
+    "positionLevel": "S1",
+    "isResigned": false,
+    "hireDate": "2024-03-01",
+    "leaveCarryOver": 0
+  },
+  {
+    "id": 9,
+    "name": "ไอซ์",
+    "email": "nontawoot@busisoft.co.th",
+    "position": "Engineer",
+    "positionLevel": "S3",
+    "isResigned": false,
+    "hireDate": "2017-11-01",
+    "leaveCarryOver": 9
+  },
+  {
+    "id": 10,
+    "name": "เฟิร์น",
+    "email": "fern@busisoft.co.th",
+    "position": "Engineer",
+    "positionLevel": "S1",
+    "isResigned": false,
+    "hireDate": "2024-06-01",
+    "leaveCarryOver": 0
+  }
+]
