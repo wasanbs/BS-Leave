@@ -1,0 +1,96 @@
+[debug] [2025-10-04T19:17:48.490Z] Object "/hosting" in "firebase.json" has unknown property: {"additionalProperty":"bundleDependencies"}
+[debug] [2025-10-04T19:17:48.498Z] Field "/hosting" in "firebase.json" is possibly invalid: must be array
+[debug] [2025-10-04T19:17:48.498Z] Field "/hosting" in "firebase.json" is possibly invalid: must match a schema in anyOf
+[error] Failed to fetch Firebase Project from Studio Workspace because WORKSPACE_SLUG environment variable is empty
+[debug] [2025-10-04T19:17:48.514Z] Object "/hosting" in "firebase.json" has unknown property: {"additionalProperty":"bundleDependencies"}
+[debug] [2025-10-04T19:17:48.515Z] Field "/hosting" in "firebase.json" is possibly invalid: must be array
+[debug] [2025-10-04T19:17:48.515Z] Field "/hosting" in "firebase.json" is possibly invalid: must match a schema in anyOf
+[error] Failed to fetch Firebase Project from Studio Workspace because WORKSPACE_SLUG environment variable is empty
+[debug] [2025-10-04T19:17:48.525Z] No OAuth tokens found
+[debug] [2025-10-04T19:17:48.526Z] No OAuth tokens found
+[debug] [2025-10-04T19:17:48.535Z] No OAuth tokens found
+[debug] [2025-10-04T19:17:48.536Z] No OAuth tokens found
+[debug] [2025-10-04T19:17:48.536Z] No OAuth tokens found
+[debug] [2025-10-04T19:17:48.539Z] No OAuth tokens found
+[debug] [2025-10-04T19:17:48.539Z] No OAuth tokens found
+[debug] [2025-10-04T19:17:48.540Z] No OAuth tokens found
+[debug] [2025-10-04T19:17:48.540Z] No OAuth tokens found
+[debug] [2025-10-04T19:17:48.540Z] No OAuth tokens found
+[debug] [2025-10-04T19:17:48.543Z] No OAuth tokens found
+[debug] [2025-10-04T19:17:48.543Z] No OAuth tokens found
+[debug] [2025-10-04T19:17:48.543Z] No OAuth tokens found
+[debug] [2025-10-04T19:17:48.543Z] No OAuth tokens found
+[debug] [2025-10-04T19:17:48.544Z] No OAuth tokens found
+[debug] [2025-10-04T19:17:48.544Z] No OAuth tokens found
+[debug] [2025-10-04T19:17:48.544Z] No OAuth tokens found
+[debug] [2025-10-04T19:17:48.544Z] No OAuth tokens found
+[debug] [2025-10-04T19:17:48.546Z] No OAuth tokens found
+[debug] [2025-10-04T19:17:48.547Z] No OAuth tokens found
+[debug] [2025-10-04T19:17:48.547Z] No OAuth tokens found
+[debug] [2025-10-04T19:17:48.547Z] No OAuth tokens found
+[debug] [2025-10-04T19:17:48.636Z] Object "/hosting" in "firebase.json" has unknown property: {"additionalProperty":"bundleDependencies"}
+[debug] [2025-10-04T19:17:48.637Z] Field "/hosting" in "firebase.json" is possibly invalid: must be array
+[debug] [2025-10-04T19:17:48.637Z] Field "/hosting" in "firebase.json" is possibly invalid: must match a schema in anyOf
+[error] Failed to fetch Firebase Project from Studio Workspace because WORKSPACE_SLUG environment variable is empty
+[debug] [2025-10-04T19:17:48.644Z] Object "/hosting" in "firebase.json" has unknown property: {"additionalProperty":"bundleDependencies"}
+[debug] [2025-10-04T19:17:48.644Z] Field "/hosting" in "firebase.json" is possibly invalid: must be array
+[debug] [2025-10-04T19:17:48.644Z] Field "/hosting" in "firebase.json" is possibly invalid: must match a schema in anyOf
+[error] Failed to fetch Firebase Project from Studio Workspace because WORKSPACE_SLUG environment variable is empty
+[debug] [2025-10-04T19:17:48.650Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform","https://www.googleapis.com/auth/userinfo.email"]
+[debug] [2025-10-04T19:18:00.754Z] Object "/hosting" in "firebase.json" has unknown property: {"additionalProperty":"bundleDependencies"}
+[debug] [2025-10-04T19:18:00.758Z] Field "/hosting" in "firebase.json" is possibly invalid: must be array
+[debug] [2025-10-04T19:18:00.759Z] Field "/hosting" in "firebase.json" is possibly invalid: must match a schema in anyOf
+[error] Failed to fetch Firebase Project from Studio Workspace because WORKSPACE_SLUG environment variable is empty
+[debug] [2025-10-04T19:18:00.766Z] Object "/hosting" in "firebase.json" has unknown property: {"additionalProperty":"bundleDependencies"}
+[debug] [2025-10-04T19:18:00.766Z] Field "/hosting" in "firebase.json" is possibly invalid: must be array
+[debug] [2025-10-04T19:18:00.767Z] Field "/hosting" in "firebase.json" is possibly invalid: must match a schema in anyOf
+[error] Failed to fetch Firebase Project from Studio Workspace because WORKSPACE_SLUG environment variable is empty
+[debug] [2025-10-04T19:18:00.773Z] No OAuth tokens found
+[debug] [2025-10-04T19:18:00.773Z] No OAuth tokens found
+[debug] [2025-10-04T19:18:00.774Z] No OAuth tokens found
+[debug] [2025-10-04T19:18:00.774Z] No OAuth tokens found
+[debug] [2025-10-04T19:18:00.775Z] No OAuth tokens found
+[debug] [2025-10-04T19:18:00.775Z] No OAuth tokens found
+[debug] [2025-10-04T19:18:00.776Z] No OAuth tokens found
+[debug] [2025-10-04T19:18:00.776Z] No OAuth tokens found
+[debug] [2025-10-04T19:18:00.777Z] No OAuth tokens found
+[debug] [2025-10-04T19:18:00.777Z] No OAuth tokens found
+[debug] [2025-10-04T19:18:00.778Z] No OAuth tokens found
+[debug] [2025-10-04T19:18:00.778Z] No OAuth tokens found
+[debug] [2025-10-04T19:18:00.778Z] No OAuth tokens found
+[debug] [2025-10-04T19:18:00.778Z] No OAuth tokens found
+[debug] [2025-10-04T19:18:00.779Z] No OAuth tokens found
+[debug] [2025-10-04T19:18:00.779Z] No OAuth tokens found
+[debug] [2025-10-04T19:18:00.779Z] No OAuth tokens found
+[debug] [2025-10-04T19:18:00.779Z] No OAuth tokens found
+[debug] [2025-10-04T19:18:00.780Z] No OAuth tokens found
+[debug] [2025-10-04T19:18:00.780Z] No OAuth tokens found
+[debug] [2025-10-04T19:18:00.780Z] No OAuth tokens found
+[debug] [2025-10-04T19:18:00.781Z] No OAuth tokens found
+[debug] [2025-10-04T19:18:00.849Z] Object "/hosting" in "firebase.json" has unknown property: {"additionalProperty":"bundleDependencies"}
+[debug] [2025-10-04T19:18:00.849Z] Field "/hosting" in "firebase.json" is possibly invalid: must be array
+[debug] [2025-10-04T19:18:00.849Z] Field "/hosting" in "firebase.json" is possibly invalid: must match a schema in anyOf
+[error] Failed to fetch Firebase Project from Studio Workspace because WORKSPACE_SLUG environment variable is empty
+[debug] [2025-10-04T19:18:00.851Z] Object "/hosting" in "firebase.json" has unknown property: {"additionalProperty":"bundleDependencies"}
+[debug] [2025-10-04T19:18:00.851Z] Field "/hosting" in "firebase.json" is possibly invalid: must be array
+[debug] [2025-10-04T19:18:00.851Z] Field "/hosting" in "firebase.json" is possibly invalid: must match a schema in anyOf
+[error] Failed to fetch Firebase Project from Studio Workspace because WORKSPACE_SLUG environment variable is empty
+[debug] [2025-10-04T19:18:00.852Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform","https://www.googleapis.com/auth/userinfo.email"]
+[debug] [2025-10-04T19:18:00.868Z] Object "/hosting" in "firebase.json" has unknown property: {"additionalProperty":"bundleDependencies"}
+[debug] [2025-10-04T19:18:00.868Z] Field "/hosting" in "firebase.json" is possibly invalid: must be array
+[debug] [2025-10-04T19:18:00.873Z] Field "/hosting" in "firebase.json" is possibly invalid: must match a schema in anyOf
+[error] Failed to fetch Firebase Project from Studio Workspace because WORKSPACE_SLUG environment variable is empty
+[debug] [2025-10-04T19:18:00.874Z] Object "/hosting" in "firebase.json" has unknown property: {"additionalProperty":"bundleDependencies"}
+[debug] [2025-10-04T19:18:00.874Z] Field "/hosting" in "firebase.json" is possibly invalid: must be array
+[debug] [2025-10-04T19:18:00.874Z] Field "/hosting" in "firebase.json" is possibly invalid: must match a schema in anyOf
+[error] Failed to fetch Firebase Project from Studio Workspace because WORKSPACE_SLUG environment variable is empty
+[debug] [2025-10-04T19:18:00.874Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform","https://www.googleapis.com/auth/userinfo.email"]
+[debug] [2025-10-04T19:18:00.887Z] Object "/hosting" in "firebase.json" has unknown property: {"additionalProperty":"bundleDependencies"}
+[debug] [2025-10-04T19:18:00.887Z] Field "/hosting" in "firebase.json" is possibly invalid: must be array
+[debug] [2025-10-04T19:18:00.887Z] Field "/hosting" in "firebase.json" is possibly invalid: must match a schema in anyOf
+[error] Failed to fetch Firebase Project from Studio Workspace because WORKSPACE_SLUG environment variable is empty
+[debug] [2025-10-04T19:18:00.893Z] Object "/hosting" in "firebase.json" has unknown property: {"additionalProperty":"bundleDependencies"}
+[debug] [2025-10-04T19:18:00.893Z] Field "/hosting" in "firebase.json" is possibly invalid: must be array
+[debug] [2025-10-04T19:18:00.893Z] Field "/hosting" in "firebase.json" is possibly invalid: must match a schema in anyOf
+[error] Failed to fetch Firebase Project from Studio Workspace because WORKSPACE_SLUG environment variable is empty
+[debug] [2025-10-04T19:18:00.894Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform","https://www.googleapis.com/auth/userinfo.email"]
